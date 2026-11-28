@@ -1,0 +1,79 @@
+/* Hai theme dùng chung toàn bộ HTML, chỉ khác bộ biến này.
+   Theme được chọn bằng thuộc tính data-theme trên <html>. */
+
+/* SOFT ROMANCE — bình minh pastel (mặc định) */
+:root,
+:root[data-theme="soft"] {
+  --bg: #ffd9e4;
+  --page:
+    radial-gradient(70% 45% at 8% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(75% 45% at 100% 45%, rgba(228, 215, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, #fff7ee 0%, #ffd9e4 55%, #e4d7ff 100%);
+
+  --text: #2a1f2d;
+  --text-soft: #4a2d4f;
+  --muted: #6b5068;
+  --accent: #aa2852;
+  --line: rgba(170, 40, 82, 0.25);
+
+  --pill-bg: rgba(255, 255, 255, 0.75);
+  --pill-text: #63597b;
+  --glass: rgba(255, 255, 255, 0.7);
+
+  --btn-bg: #aa2852;
+  --btn-text: #ffffff;
+  --btn-shadow: 0 10px 28px rgba(170, 40, 82, 0.28);
+
+  --star: #e3a93c;
+  --emblem-bg: rgba(255, 255, 255, 0.88);
+  --emblem-glow: rgba(255, 150, 175, 0.6);
+  --emblem-ring: rgba(170, 40, 82, 0.35);
+
+  /* Màn hình mật mã */
+  --key-bg: rgba(255, 255, 255, 0.8);
+  --key-bg-active: #ffffff;
+  --key-text: #4a2d4f;
+  --dot-empty: rgba(74, 45, 79, 0.16);
+  --dot-fill: #aa2852;
+  --dot-glow: rgba(170, 40, 82, 0.45);
+  --error: #b3261e;
+  --error-bg: rgba(255, 255, 255, 0.82);
+}
+
+/* DARK ROMANCE — obsidian + crimson */
+:root[data-theme="dark"] {
+  --bg: #130b0f;
+  --page:
+    radial-gradient(90% 50% at 50% -5%, rgba(239, 94, 134, 0.28), transparent 70%),
+    radial-gradient(90% 50% at 50% 105%, rgba(239, 94, 134, 0.22), transparent 70%),
+    linear-gradient(180deg, #160c11, #130b0f);
+
+  --text: #f6e9ed;
+  --text-soft: #debfc3;
+  --muted: #c8a9b0;
+  --accent: #ff7a98;
+  --line: rgba(255, 177, 192, 0.22);
+
+  --pill-bg: rgba(255, 255, 255, 0.06);
+  --pill-text: #ffb1c0;
+  --glass: rgba(255, 255, 255, 0.08);
+
+  --btn-bg: #c23a60;
+  --btn-text: #ffffff;
+  --btn-shadow: 0 10px 30px rgba(239, 94, 134, 0.35);
+
+  --star: #ffd9df;
+  --emblem-bg: rgba(255, 255, 255, 0.06);
+  --emblem-glow: rgba(239, 94, 134, 0.45);
+  --emblem-ring: rgba(255, 177, 192, 0.35);
+
+  /* Màn hình mật mã */
+  --key-bg: rgba(255, 255, 255, 0.07);
+  --key-bg-active: rgba(255, 255, 255, 0.16);
+  --key-text: #f6e9ed;
+  --dot-empty: rgba(255, 255, 255, 0.16);
+  --dot-fill: #ef5e86;
+  --dot-glow: rgba(239, 94, 134, 0.6);
+  --error: #ffb4ab;
+  --error-bg: rgba(147, 0, 10, 0.45);
+}

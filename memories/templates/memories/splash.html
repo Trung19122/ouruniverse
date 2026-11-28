@@ -1,0 +1,63 @@
+{% extends "memories/base.html" %}
+{% load static %}
+
+{% block title %}OUR UNIVERSE{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'memories/css/splash.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="splash">
+
+  {# Sao (theme Dark) / ánh vàng (theme Soft). Chỉ là trang trí. #}
+  <div class="sky" aria-hidden="true">
+    <span style="--x:18%;--y:12%;--s:3px;--d:3.2s"></span>
+    <span style="--x:84%;--y:16%;--s:4px;--d:4.5s"></span>
+    <span style="--x:28%;--y:30%;--s:2px;--d:2.8s"></span>
+    <span style="--x:78%;--y:40%;--s:3px;--d:5.1s"></span>
+    <span style="--x:10%;--y:58%;--s:3px;--d:3.6s"></span>
+    <span style="--x:88%;--y:66%;--s:4px;--d:4.8s"></span>
+    <span style="--x:24%;--y:80%;--s:2px;--d:3s"></span>
+    <span style="--x:70%;--y:88%;--s:3px;--d:4s"></span>
+    <span style="--x:50%;--y:7%;--s:2px;--d:3.9s"></span>
+    <span style="--x:92%;--y:92%;--s:2px;--d:2.6s"></span>
+  </div>
+
+  <div class="splash__center">
+    <p class="eyebrow">✦ DÀNH RIÊNG CHO EM ✦</p>
+
+    <div class="emblem" aria-hidden="true">
+      <span class="emblem__ring"></span>
+      <span class="emblem__core">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </span>
+    </div>
+
+    <h1 class="title"><span>OUR</span> <em>UNIVERSE</em></h1>
+    <p class="tagline">A universe made just for you.</p>
+
+    <div class="divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+    <p class="quote">“Ở một góc nhỏ giữa vũ trụ bao la, qua từng ngày nắng ấm và đêm dịu dàng, luôn có một người dành trọn tình yêu cho em.”</p>
+
+    {# Tạm trỏ tới trang mật mã. JS thêm hiệu ứng mờ dần trước khi chuyển trang. #}
+    <a class="btn" id="enterWorldBtn" href="{% url 'memories:gate' %}">
+      <span>ENTER OUR WORLD</span><span aria-hidden="true">✦</span>
+    </a>
+  </div>
+
+  <footer class="splash__foot">
+    <p class="lock">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      Kỷ niệm của hai chúng mình
+    </p>
+    <p class="note">Mỗi giây trôi qua đều là vĩnh cửu</p>
+  </footer>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'memories/js/splash.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "memories/base.html" %}
+{% load static %}
+
+{% block title %}OUR MEMORIES · OUR UNIVERSE{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'memories/css/home.css' %}?v=20261027-2">
+  <link rel="stylesheet" href="{% static 'memories/css/our_memories.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="home-header memories-header">
+  <a class="home-brand" href="{% url 'memories:home' %}" aria-label="Our Universe - về For You">
+    <span class="home-brand__icon" aria-hidden="true">✦</span>
+    <span>Our Universe</span>
+  </a>
+  <span class="home-header__note">xin chào {{ viewer.display_name }}</span>
+</header>
+
+<main class="memories-page">
+  <div class="memories-page__inner">
+    <section class="memories-heading" aria-labelledby="memories-title">
+      <div>
+        <p class="memory-eyebrow">THƯ VIỆN CỦA CHÚNG MÌNH</p>
+        <h1 id="memories-title">Our <em>Memories</em></h1>
+        <p class="memories-heading__subtitle">Gom nhặt những khoảnh khắc nhỏ, cất thành một bầu trời riêng.</p>
+      </div>
+      <a class="memories-add" href="{% url 'memories:add_memory' %}">
+        <span aria-hidden="true">＋</span><span>Thêm kỷ niệm</span>
+      </a>
+    </section>
+
+    <div class="memory-filters" role="group" aria-label="Lọc kỷ niệm theo người">
+      <button class="memory-filter is-active" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button class="memory-filter" type="button" data-filter="trung" aria-pressed="false">Của Trung</button>
+      <button class="memory-filter" type="button" data-filter="avani" aria-pressed="false">Của Avani</button>
+    </div>
+
+    <section class="memory-moments" aria-labelledby="moments-title">
+      <div class="memories-section-heading">
+        <div class="memories-section-heading__title">
+          <span aria-hidden="true">✦</span>
+          <h2 id="moments-title">Khoảnh khắc ngẫu hứng</h2>
+        </div>
+        <span class="memories-latest">MỚI NHẤT</span>
+      </div>
+
+      <div class="polaroid-grid" id="memory-grid">
+        {% for memory in memories %}
+          {% with cover=memory.photos.all|first %}
+            <article class="polaroid-card" data-author="{{ memory.author.slug }}" data-memory>
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <a class="memory-photo" href="{% url 'memories:memory_photo' cover.id %}" target="_blank" rel="noopener">
+                <img src="{% url 'memories:memory_photo' cover.id %}" alt="{{ memory.title }}" loading="lazy">
+                <span class="memory-loved">{{ memory.photos.all|length }} ảnh</span>
+              </a>
+              {% if memory.photos.all|length > 1 %}
+                <div class="memory-photo-thumbnails" aria-label="Các ảnh khác trong kỷ niệm">
+                  {% for photo in memory.photos.all %}
+                    {% if not forloop.first %}
+                      <a href="{% url 'memories:memory_photo' photo.id %}" target="_blank" rel="noopener" aria-label="{{ memory.title }} - ảnh {{ forloop.counter }}">
+                        <img src="{% url 'memories:memory_photo' photo.id %}" alt="" loading="lazy">
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <div class="polaroid-caption">
+                <h3>{{ memory.title }}</h3>
+                <div><time datetime="{{ memory.event_date|date:'Y-m-d' }}">{{ memory.event_date|date:"d/m/Y" }}</time><span>Của {{ memory.author.display_name }}</span></div>
+                {% if memory.location %}<p class="polaroid-location">{{ memory.location }}</p>{% endif %}
+                {% if memory.note %}<p class="polaroid-note">{{ memory.note }}</p>{% endif %}
+              </div>
+            </article>
+          {% endwith %}
+        {% empty %}
+          <p class="memory-empty">Chưa có ảnh kỷ niệm. Hãy thêm khoảnh khắc đầu tiên của chúng mình nhé.</p>
+        {% endfor %}
+      </div>
+      <p class="memory-empty" id="memory-empty" hidden>Chưa có khoảnh khắc nào trong mục này. Hãy cùng nhau tạo thêm nhé.</p>
+    </section>
+
+    {% if albums %}
+    <section class="memory-albums" aria-labelledby="albums-title">
+      <div class="memories-section-heading">
+        <div class="memories-section-heading__title">
+          <span aria-hidden="true">▧</span>
+          <h2 id="albums-title">Bộ sưu tập</h2>
+        </div>
+        <span class="album-total">{{ albums|length }} album</span>
+      </div>
+
+      <div class="album-scroller">
+        {% for album in albums %}
+          <article class="album-card">
+            <span class="album-icon" aria-hidden="true">✧</span>
+            <span class="album-count">{{ album.count }}</span>
+            <div><h3>{{ album.label }}</h3><p>{{ album.count }} ảnh đã lưu</p></div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <aside class="memory-note">
+      <span class="memory-note__heart" aria-hidden="true">♥</span>
+      <div><h2 class="relationship-day-badge"><span aria-hidden="true">✦</span> Ngày thứ {{ relationship_day }} bên nhau</h2><p>“Cùng nhau lưu giữ từng giây phút dịu dàng này nhé.”</p></div>
+    </aside>
+  </div>
+</main>
+
+<nav class="home-nav" aria-label="Điều hướng trang chủ">
+  <a class="home-nav__link" href="{% url 'memories:home' %}">
+    <span aria-hidden="true">♡</span><span>For You</span>
+  </a>
+  <a class="home-nav__link is-active" href="{% url 'memories:our_memories' %}" aria-current="page">
+    <span aria-hidden="true">✧</span><span>Our Memories</span>
+  </a>
+</nav>
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'memories/js/home.js' %}"></script>
+  <script src="{% static 'memories/js/our_memories.js' %}"></script>
+{% endblock %}

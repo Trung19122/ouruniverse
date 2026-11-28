@@ -1,0 +1,129 @@
+{% extends "memories/base.html" %}
+{% load static %}
+
+{% block title %}VIẾT THƯ · OUR UNIVERSE{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'memories/css/write_letter.css' %}?v=20261027-3">
+{% endblock %}
+
+{% block content %}
+<header class="compose-header">
+  <a class="compose-cancel" href="{% url 'memories:home' %}">Hủy</a>
+  <div class="compose-heading">
+    <span>OUR UNIVERSE</span>
+    <h1>Viết thư tình</h1>
+  </div>
+  <button class="compose-header__send" type="submit" form="letter-compose-form">Gửi thư <span aria-hidden="true">♡</span></button>
+</header>
+
+<main class="compose-page">
+  <form id="letter-compose-form" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="compose-recipient-row">
+      <span class="recipient-pill"><span aria-hidden="true">♥</span> Gửi tới: <strong>{{ recipient.display_name }}</strong></span>
+      <span class="compose-timestamp"><span aria-hidden="true">✉</span> {% now "d/m/Y" %}</span>
+    </div>
+
+    {% if form.non_field_errors %}
+      <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <article class="letter-paper">
+      <span class="paper-corner paper-corner--top" aria-hidden="true"></span>
+      <span class="paper-corner paper-corner--bottom" aria-hidden="true"></span>
+      <div class="letter-paper__content">
+        <div class="compose-field">
+          <label for="{{ form.salutation.id_for_label }}">Lời mở đầu</label>
+          {{ form.salutation }}
+          {{ form.salutation.errors }}
+        </div>
+        <div class="compose-field">
+          <label for="{{ form.title.id_for_label }}">Tựa đề thư</label>
+          {{ form.title }}
+          {{ form.title.errors }}
+        </div>
+        <div class="compose-field">
+          <div class="field-label-row">
+            <label for="{{ form.body.id_for_label }}">Nội dung gửi gắm</label>
+            <span id="char-counter" aria-live="polite">0 / 2000 ký tự</span>
+          </div>
+          {{ form.body }}
+          {{ form.body.errors }}
+        </div>
+
+        <section class="keepsake-section" aria-labelledby="keepsake-title">
+          <div class="keepsake-heading">
+            <label id="keepsake-title" for="{{ form.attachment.id_for_label }}">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M5.2 8.7 9 4.9a2 2 0 0 1 2.8 2.8L7 12.5a3.3 3.3 0 0 1-4.7-4.7l5-5"/></svg>
+              Kỷ vật đính kèm
+            </label>
+            <span id="keepsake-count" aria-live="polite">0/1 ảnh</span>
+          </div>
+          {{ form.attachment }}
+          <div class="keepsake-preview is-empty" id="keepsake-preview">
+            <div class="keepsake-polaroid" id="keepsake-polaroid" hidden>
+              <span class="keepsake-pin" aria-hidden="true"><span></span></span>
+              <button class="keepsake-remove" type="button" id="remove-attachment" aria-label="Xóa ảnh đính kèm">×</button>
+              <img id="keepsake-image" alt="Ảnh đính kèm">
+              <div class="keepsake-caption">
+                <span id="keepsake-date">{% now "d.m.Y" %}</span>
+              </div>
+            </div>
+          </div>
+          <label class="keepsake-upload-label" for="{{ form.attachment.id_for_label }}">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="m4 14 4-4 3 3 2-2 3 3"/></svg>
+            <span id="keepsake-upload-text">Chọn ảnh đính kèm</span>
+          </label>
+          {{ form.attachment.errors }}
+        </section>
+
+        <div class="compose-field compose-signature">
+          <label for="{{ form.signature.id_for_label }}">Chữ ký</label>
+          {{ form.signature }}
+          {{ form.signature.errors }}
+        </div>
+      </div>
+    </article>
+
+    <section class="seal-settings" aria-labelledby="seal-settings-title">
+      <h2 id="seal-settings-title"><span aria-hidden="true">✦</span> Bảo mật &amp; Niêm phong</h2>
+      <label class="schedule-toggle" for="{{ form.schedule_for_later.id_for_label }}">
+        <span class="schedule-toggle__icon" aria-hidden="true">⌛</span>
+        <span class="schedule-toggle__copy"><strong>Khóa thời gian</strong><small>Hẹn giờ mở thư cho {{ recipient.display_name }}</small></span>
+        <span class="switch">
+          {{ form.schedule_for_later }}
+          <span aria-hidden="true"></span>
+        </span>
+      </label>
+      <div class="schedule-date" id="schedule-date">
+        <label for="{{ form.opens_at.id_for_label }}">Mở thư vào</label>
+        {{ form.opens_at }}
+      </div>
+      {{ form.schedule_for_later.errors }}
+      {{ form.opens_at.errors }}
+    </section>
+
+    <div class="compose-actions">
+      <button class="preview-button" type="button" id="preview-letter"><span aria-hidden="true">◉</span> Xem trước</button>
+      <button class="send-button" type="submit"><span aria-hidden="true">✉</span> Niêm phong &amp; Gửi đi <span aria-hidden="true">♡</span></button>
+    </div>
+  </form>
+</main>
+
+<dialog class="letter-preview-dialog" id="letter-preview-dialog" aria-labelledby="preview-title">
+  <div class="preview-dialog__top">
+    <span>THƯ GỬI {{ recipient.display_name|upper }}</span>
+    <button type="button" data-close-preview aria-label="Đóng xem trước">×</button>
+  </div>
+  <p class="preview-salutation" id="preview-salutation"></p>
+  <h2 id="preview-title"></h2>
+  <p class="preview-body" id="preview-body"></p>
+  <img class="preview-keepsake" id="preview-keepsake" alt="">
+  <p class="preview-signature" id="preview-signature"></p>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'memories/js/write_letter.js' %}"></script>
+{% endblock %}

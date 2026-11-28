@@ -1,0 +1,96 @@
+{% extends "memories/base.html" %}
+{% load static %}
+
+{% block title %}THÊM KỶ NIỆM · OUR UNIVERSE{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'memories/css/home.css' %}">
+  <link rel="stylesheet" href="{% static 'memories/css/memory_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="home-header memory-form-header">
+  <a class="memory-form-back" href="{% url 'memories:our_memories' %}" aria-label="Quay lại Our Memories">‹</a>
+  <div class="memory-form-header__title"><span>OUR UNIVERSE</span><h1>Thêm kỷ niệm</h1></div>
+  <button class="memory-form-header__submit" type="submit" form="memory-form">Lưu</button>
+</header>
+
+<main class="memory-form-page">
+  <form class="memory-form" id="memory-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="memory-form__errors" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="memory-upload">
+      <label class="memory-upload__dropzone" id="memory-dropzone" for="{{ form.photos.id_for_label }}">
+        <span class="memory-upload__icon" aria-hidden="true">＋</span>
+        <strong>Chạm để chọn ảnh</strong>
+        <span>Chọn tối đa {{ max_photos }} ảnh · JPG, PNG, WEBP hoặc HEIC · 10 MB/ảnh, 40 MB/lần</span>
+        {{ form.photos }}
+      </label>
+      {% if form.photos.errors %}<div class="memory-form__errors" role="alert">{{ form.photos.errors }}</div>{% endif %}
+      <div class="memory-preview__heading">
+        <span id="memory-photo-count">Chưa chọn ảnh</span>
+        <span id="memory-photo-status">Ảnh chỉ mình chúng ta xem được</span>
+      </div>
+      <div class="memory-preview" id="memory-preview" aria-live="polite"></div>
+    </div>
+
+    <div class="memory-form__field">
+      <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+      {{ form.title }}
+      {% if form.title.errors %}<div class="memory-form__errors" role="alert">{{ form.title.errors }}</div>{% endif %}
+    </div>
+
+    <div class="memory-form__field">
+      <label for="{{ form.album.id_for_label }}">{{ form.album.label }}</label>
+      {{ form.album }}
+      <datalist id="memory-album-options">
+        {% for album in form.existing_albums %}
+          <option value="{{ album }}">
+        {% endfor %}
+      </datalist>
+      <small>Chọn bộ sưu tập đã có hoặc nhập tên mới để tạo bộ sưu tập.</small>
+      {% if form.album.errors %}<div class="memory-form__errors" role="alert">{{ form.album.errors }}</div>{% endif %}
+    </div>
+
+    <div class="memory-form__field">
+      <label>Người lưu kỷ niệm</label>
+      <div class="memory-form__account">{{ viewer.display_name }}</div>
+    </div>
+
+    <div class="memory-form__field">
+      <div class="memory-form__label-row">
+        <label for="{{ form.note.id_for_label }}">{{ form.note.label }}</label>
+        <span id="memory-note-count">0/500</span>
+      </div>
+      {{ form.note }}
+      {% if form.note.errors %}<div class="memory-form__errors" role="alert">{{ form.note.errors }}</div>{% endif %}
+      <button class="memory-form__heart" id="insert-heart" type="button">♡ Thêm một chút yêu thương</button>
+    </div>
+
+    <div class="memory-form__field">
+      <label for="{{ form.event_date.id_for_label }}">{{ form.event_date.label }}</label>
+      {{ form.event_date }}
+      {% if form.event_date.errors %}<div class="memory-form__errors" role="alert">{{ form.event_date.errors }}</div>{% endif %}
+      <small>Ngày và lời nhắn sẽ áp dụng cho tất cả ảnh trong lần thêm này.</small>
+    </div>
+
+    <div class="memory-form__field">
+      <label for="{{ form.location.id_for_label }}">{{ form.location.label }} <span>(không bắt buộc)</span></label>
+      {{ form.location }}
+      {% if form.location.errors %}<div class="memory-form__errors" role="alert">{{ form.location.errors }}</div>{% endif %}
+    </div>
+
+    <button class="memory-form__submit" type="submit">
+      <span>GỬI ĐI</span><span aria-hidden="true">♡</span>
+    </button>
+    <p class="memory-form__footnote">Lưu giữ từng hạt bụi thời gian của chúng mình</p>
+  </form>
+</main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'memories/js/memory_form.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "memories/base.html" %}
+{% load static %}
+
+{% block title %}FOR YOU · OUR UNIVERSE{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'memories/css/home.css' %}?v=20261027-2">
+{% endblock %}
+
+{% block content %}
+<header class="home-header">
+  <a class="home-brand" href="#for-you" aria-label="Our Universe - đầu trang">
+    <span class="home-brand__icon" aria-hidden="true">✦</span>
+    <span>Our Universe</span>
+  </a>
+  <span class="home-header__note">một góc nhỏ của chúng mình</span>
+</header>
+
+<main class="home" id="for-you">
+  <div class="home__inner">
+    {% if messages %}
+      {% for message in messages %}
+        <p class="home-flash" role="status">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+    <div class="home-status">
+      <span class="home-status__presence"><i aria-hidden="true"></i> XIN CHÀO {{ viewer.display_name|upper }}</span>
+      <span class="home-status__stardust relationship-day-badge"><span aria-hidden="true">✦</span> Ngày thứ {{ relationship_day }} bên nhau</span>
+    </div>
+
+    <section class="home-intro" aria-labelledby="home-title">
+      <p class="home-eyebrow">A LITTLE UNIVERSE OF OUR OWN</p>
+      <h1 id="home-title">For <em>You</em></h1>
+      <p>Nơi cất giữ những điều dịu dàng anh muốn dành cho em.</p>
+    </section>
+
+    <section class="letter-hero" aria-labelledby="featured-letter-title">
+      <div class="letter-hero__glow" aria-hidden="true"></div>
+      <div class="letter-hero__topline">
+        <span class="home-label"><span aria-hidden="true">✉</span> THƯ TỪ {% if featured_letter %}{{ featured_letter.author.display_name|upper }}{% else %}{{ other_account.display_name|upper|default:"NGƯỜI THƯƠNG" }}{% endif %}</span>
+        {% if featured_letter %}<span class="letter-hero__tag">{{ featured_letter.created_at|date:"d/m/Y" }}</span>{% endif %}
+      </div>
+
+      {% if featured_letter %}
+        <div class="letter-hero__excerpt">
+          <h2 id="featured-letter-title">{{ featured_letter.title }}</h2>
+          <p>{{ featured_letter.excerpt }}</p>
+        </div>
+
+        <button class="envelope" id="open-letter" type="button" data-open-letter="{{ featured_letter.id }}" aria-haspopup="dialog" aria-controls="letter-dialog-{{ featured_letter.id }}">
+          <span class="envelope__spark envelope__spark--one" aria-hidden="true">✦</span>
+          <span class="envelope__spark envelope__spark--two" aria-hidden="true">✧</span>
+          <svg class="envelope__folds" viewBox="0 0 600 230" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 300 155 600 0"></path>
+            <path d="M0 230 230 90M600 230 370 90"></path>
+            <path d="M0 230 300 70 600 230"></path>
+          </svg>
+          <span class="envelope__seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+          </span>
+          <span class="envelope__signature">Gửi bởi {{ featured_letter.author.display_name }}</span>
+        </button>
+        <p class="letter-hero__hint"><span aria-hidden="true">↑</span> Chạm vào phong bì để mở lá thư từ {{ featured_letter.author.display_name }}</p>
+      {% else %}
+        <div class="letter-empty">
+          <span aria-hidden="true">♡</span>
+          <h2 id="featured-letter-title">Chưa có thư mới</h2>
+          <p>Khi {{ other_account.display_name|default:"người ấy" }} gửi thư cho bạn, lá thư sẽ được giữ ở đây.</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="mailbox" id="our-memories" aria-labelledby="mailbox-title">
+      <div class="section-heading">
+        <div>
+          <p class="home-eyebrow">LƯU GIỮ TỪNG LỜI THƯƠNG</p>
+          <h2 id="mailbox-title">Thư từ người ấy <span class="mailbox__count">{{ received_letters|length|stringformat:"02d" }}</span></h2>
+        </div>
+        <span class="section-heading__ornament" aria-hidden="true">✧</span>
+      </div>
+
+      <div class="letter-list">
+        {% for letter in received_letters %}
+          <button class="letter-row" type="button" data-open-letter="{{ letter.id }}" aria-haspopup="dialog">
+            <span class="letter-row__icon{% if forloop.first %} letter-row__icon--new{% endif %}" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 6.5 12 13l9-6.5M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"></path></svg>
+            </span>
+            <span class="letter-row__text">
+              <span class="letter-row__title">{{ letter.title }}</span>
+              <span class="letter-row__preview">{{ letter.excerpt }}</span>
+            </span>
+            <span class="letter-row__badge{% if not forloop.first %} letter-row__badge--read{% endif %}">{% if forloop.first %}Mới nhất{% else %}Từ {{ letter.author.display_name }}{% endif %}</span>
+          </button>
+        {% empty %}
+            <p class="letter-empty">Chưa có lá thư nào từ {{ other_account.display_name|default:"người kia" }}. Khi có thư mới, thư sẽ xuất hiện ở đây.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <aside class="time-capsule" aria-label="Hộp thời gian">
+      <span class="time-capsule__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2M8 2h8"></path></svg>
+      </span>
+      <div>
+        <p>HỘP THỜI GIAN</p>
+        <h2>Một điều bất ngờ đang chờ em</h2>
+      </div>
+      <span class="time-capsule__lock" aria-hidden="true">⌑</span>
+    </aside>
+
+    <blockquote class="home-quote">
+      <span aria-hidden="true">✦</span>
+      <p>“Giữa vũ trụ bao la, anh vẫn luôn tìm thấy đường về phía em.”</p>
+    </blockquote>
+
+    <div class="write-cta">
+      <a class="write-cta__button" id="write-letter" href="{% url 'memories:write_letter' %}">
+        <span aria-hidden="true">♡</span> Viết thư cho {{ other_account.display_name|default:"người ấy" }}
+      </a>
+    </div>
+  </div>
+</main>
+
+<nav class="home-nav" aria-label="Điều hướng trang chủ">
+  <a class="home-nav__link is-active" href="{% url 'memories:home' %}" aria-current="page">
+    <span aria-hidden="true">♡</span><span>For You</span>
+  </a>
+  <a class="home-nav__link" href="{% url 'memories:our_memories' %}">
+    <span aria-hidden="true">✧</span><span>Our Memories</span>
+  </a>
+</nav>
+
+{% for letter in received_letters %}
+  <dialog class="home-dialog" id="letter-dialog-{{ letter.id }}" aria-labelledby="dialog-title-{{ letter.id }}">
+    <div class="home-dialog__top">
+      <span class="home-label">THƯ TỪ {{ letter.author.display_name|upper }}</span>
+      <button class="home-dialog__close" type="button" data-close-dialog aria-label="Đóng lá thư">×</button>
+    </div>
+    <h2 id="dialog-title-{{ letter.id }}">{{ letter.title }}</h2>
+    <p class="home-dialog__letter-salutation">{{ letter.salutation }}</p>
+    <p class="home-dialog__letter-body">{{ letter.body|linebreaksbr }}</p>
+    {% if letter.attachment %}
+      <img class="home-dialog__keepsake" src="{% url 'memories:letter_attachment' letter.id %}" alt="Ảnh đính kèm trong thư">
+    {% elif letter.keepsake %}
+      <img class="home-dialog__keepsake" src="{% url 'memories:memory_photo' letter.keepsake_id %}" alt="Kỷ vật {{ letter.keepsake.memory.title }}">
+      <p class="home-dialog__keepsake-caption">{{ letter.keepsake.memory.title }}</p>
+    {% endif %}
+    <div class="home-dialog__signoff"><span>{{ letter.signature|default:letter.author.display_name }} gửi {{ viewer.display_name }}</span><span aria-hidden="true">♥</span></div>
+  </dialog>
+{% endfor %}
+
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'memories/js/home.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,155 @@
+.splash {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 3.5rem)
+    1.5rem
+    calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  background: var(--page);
+  overflow: hidden;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+/* Chuyển cảnh khi bấm ENTER OUR WORLD */
+body.leaving .splash {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.splash__center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 22rem;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--pill-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+/* Biểu tượng trái tim ở giữa */
+.emblem {
+  position: relative;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin-bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+}
+.emblem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--emblem-glow);
+  filter: blur(22px);
+  animation: breathe 4s ease-in-out infinite;
+}
+.emblem__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed var(--emblem-ring);
+  animation: spin 30s linear infinite;
+}
+.emblem__core {
+  position: relative;
+  width: 4.75rem;
+  height: 4.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--emblem-bg);
+  color: var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Tiêu đề */
+.title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 13vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+.title span,
+.title em { display: block; }
+.title em { font-style: italic; color: var(--accent); }
+
+.tagline {
+  margin: 0.75rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 12rem;
+  margin: 1.5rem 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-style: normal;
+}
+.divider span { flex: 1; height: 1px; background: var(--line); }
+.divider i { font-style: normal; }
+
+.quote {
+  margin: 0 0 2.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+/* Chân trang */
+.splash__foot {
+  position: relative;
+  z-index: 1;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  color: var(--muted);
+}
+.splash__foot p { margin: 0; }
+.splash__foot .lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.splash__foot .note { font-size: 0.875rem; }
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50%      { opacity: 0.9;  transform: scale(1.05); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }

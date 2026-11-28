@@ -1,0 +1,45 @@
+.memory-form-header { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; padding-right: max(4.25rem, calc((100vw - 42rem) / 2)); padding-left: max(1rem, calc((100vw - 42rem) / 2)); }
+.memory-form-back, .memory-form-header__submit { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 0; border-radius: 50%; background: var(--pill-bg); color: var(--accent); text-decoration: none; cursor: pointer; }
+.memory-form-back { font: 2rem/1 "Cormorant Garamond", Georgia, serif; }
+.memory-form-header__title { text-align: center; }
+.memory-form-header__title > span { color: var(--accent); font-size: 0.52rem; font-weight: 700; letter-spacing: 0.17em; }
+.memory-form-header__title h1 { margin: 0; color: var(--text); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.18rem; font-weight: 600; }
+.memory-form-header__submit { width: auto; height: 2.2rem; padding: 0 0.85rem; border-radius: 999px; background: var(--btn-bg); color: var(--btn-text); font: 600 0.65rem "Plus Jakarta Sans", sans-serif; }
+.memory-form-page { min-height: calc(100dvh - 4.25rem); padding: 1.25rem 1.1rem 3rem; background: var(--page); }
+.memory-form { display: grid; width: min(100%, 36rem); gap: 1rem; margin: 0 auto; }
+.memory-upload { display: grid; gap: 0.6rem; }
+.memory-upload__dropzone { position: relative; display: flex; min-height: 10rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; overflow: hidden; padding: 1rem; border: 1px dashed var(--line); border-radius: 1.2rem; background: var(--glass); color: var(--text); cursor: pointer; text-align: center; transition: border-color 160ms ease, background 160ms ease; }
+.memory-upload__dropzone:hover, .memory-upload__dropzone.is-dragging { border-color: var(--accent); background: var(--pill-bg); }
+.memory-upload__icon { display: grid; width: 3.4rem; height: 3.4rem; place-items: center; border-radius: 50%; background: var(--btn-bg); color: var(--btn-text); box-shadow: var(--btn-shadow); font-size: 2rem; line-height: 1; }
+.memory-upload__dropzone strong { color: var(--accent); font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; font-weight: 600; }
+.memory-upload__dropzone > span:nth-of-type(2) { color: var(--muted); font-size: 0.65rem; }
+.memory-upload__input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.memory-upload__input:focus-visible + strong { outline: 2px solid var(--accent); }
+.memory-preview__heading { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0 0.2rem; color: var(--text-soft); font-size: 0.62rem; font-weight: 600; }
+.memory-preview__heading span:last-child { color: var(--muted); font-weight: 400; text-align: right; }
+.memory-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+.memory-preview:empty { display: none; }
+.memory-preview__item { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 0.75rem; background: var(--pill-bg); }
+.memory-preview__item img { width: 100%; height: 100%; object-fit: cover; }
+.memory-preview__remove { position: absolute; top: 0.3rem; right: 0.3rem; display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border: 0; border-radius: 50%; background: rgba(20,12,16,.72); color: #fff; cursor: pointer; font-size: 1rem; }
+.memory-form__field { display: grid; gap: 0.4rem; }
+.memory-form__field > label, .memory-form__label-row label { color: var(--text-soft); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.memory-form__field > label span { color: var(--muted); font-weight: 400; text-transform: none; }
+.memory-form__field input:not([type=file]), .memory-form__field select, .memory-form__field textarea { width: 100%; min-height: 2.9rem; padding: 0.75rem 0.85rem; border: 1px solid transparent; border-radius: 0.8rem; outline: none; background: var(--glass); color: var(--text); font: 400 0.78rem/1.5 "Plus Jakarta Sans", sans-serif; }
+.memory-form__field textarea { min-height: 7rem; resize: vertical; }
+.memory-form__field input:focus, .memory-form__field select:focus, .memory-form__field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--line); }
+.memory-form__field input[type=date] { color-scheme: light; }
+:root[data-theme="dark"] .memory-form__field input[type=date] { color-scheme: dark; }
+.memory-form__field small { color: var(--muted); font-size: 0.62rem; }
+.memory-form__label-row { display: flex; align-items: center; justify-content: space-between; }
+.memory-form__label-row > span { color: var(--muted); font-size: 0.62rem; }
+.memory-form__heart { justify-self: end; padding: 0.25rem 0; border: 0; background: transparent; color: var(--accent); cursor: pointer; font: 600 0.65rem "Plus Jakarta Sans", sans-serif; }
+.memory-form__submit { display: flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.2rem; border: 0; border-radius: 999px; background: var(--btn-bg); color: var(--btn-text); box-shadow: var(--btn-shadow); cursor: pointer; font: 700 0.78rem "Plus Jakarta Sans", sans-serif; letter-spacing: 0.12em; }
+.memory-form__submit:disabled { cursor: wait; opacity: 0.7; }
+.memory-form__footnote { margin: -0.55rem 0 0; color: var(--muted); font-family: "Cormorant Garamond", Georgia, serif; font-size: 0.9rem; font-style: italic; text-align: center; }
+.memory-form__errors { color: var(--error); font-size: 0.7rem; }
+.memory-form__errors ul { margin: 0.25rem 0; padding-left: 1.1rem; }
+@media (min-width: 600px) {
+  .memory-form-page { padding-top: 2rem; }
+  .memory-preview { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
